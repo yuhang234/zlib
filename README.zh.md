@@ -282,3 +282,18 @@ grok mcp add zlib -- zlib mcp
    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=heartleo/zlib&type=date&legend=top-left" />
  </picture>
 </a>
+# 上传到坚果云
+
+先在坚果云的「安全选项」中创建第三方应用密码。首次使用时，在终端运行：
+
+```sh
+zlib nutstore login you@example.com
+```
+
+按提示输入应用密码；输入时密码不会显示。登录信息保存在本机的 zlib 配置目录中。选择一个**已存在**的坚果云文件夹上传本地文件：
+
+```sh
+zlib nutstore upload ./book.epub --folder "/Books/EPUB"
+```
+
+目标文件夹不存在时会报错；同名文件可能被覆盖。运行 `zlib nutstore logout` 可删除本机保存的登录信息。
